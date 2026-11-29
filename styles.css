@@ -21,6 +21,7 @@ img{max-width:100%;display:block}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:var(--slate);border-bottom:1px solid var(--line);padding:40px 0 0}
 .hero-hex{position:absolute;inset:0;pointer-events:none;z-index:0}
 .hero-hex canvas{display:block;width:100%;height:100%}
+.hero-hex-cursor{position:absolute;inset:0;pointer-events:none}
 .hero-hex-veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(1200px 400px at 20% -10%,rgba(239,32,32,.22),transparent 60%),radial-gradient(ellipse at 50% 40%,transparent 28%,rgba(28,34,46,.28) 72%,rgba(28,34,46,.88) 100%),linear-gradient(180deg,transparent 58%,var(--bg) 100%)}
 .hero-inner,.hero>.quicknav{position:relative;z-index:1}
 .hero-inner{display:flex;gap:32px;align-items:center}

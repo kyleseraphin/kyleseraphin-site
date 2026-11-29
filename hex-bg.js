@@ -4,10 +4,12 @@
   var root = document.querySelector("[data-hex-hero]");
   if (!root) return;
   var canvas = root.querySelector("canvas");
+  var cursorCanvas = root.querySelector(".hero-hex-cursor");
   if (!canvas) return;
 
   var ctx = canvas.getContext("2d", { alpha: true });
-  if (!ctx) return;
+  var cursorCtx = cursorCanvas ? cursorCanvas.getContext("2d", { alpha: true }) : ctx;
+  if (!ctx || !cursorCtx) return;
 
   var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -137,6 +139,13 @@
     canvas.style.width = cssW + "px";
     canvas.style.height = cssH + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (cursorCanvas && cursorCanvas !== canvas) {
+      cursorCanvas.width = canvas.width;
+      cursorCanvas.height = canvas.height;
+      cursorCanvas.style.width = cssW + "px";
+      cursorCanvas.style.height = cssH + "px";
+      cursorCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
 
     var grid = buildGrid(cssW, cssH, radius);
     cells = grid.cells;
@@ -201,9 +210,13 @@
      the per-edge strokes above stay well under budget for a hero-sized grid. */
 
   function paintCursorGlow() {
+    /* Drawn on a layer above the dark veil so the light actually reads,
+       and still underneath the hero text. */
+    cursorCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cursorCtx.clearRect(0, 0, cssW, cssH);
     if (!pointerInside || !cursorAllowed()) return;
     var i, x0, y0, x1, y1, mx, my, dx, dy, d2, alpha;
-    ctx.lineCap = "round";
+    cursorCtx.lineCap = "round";
     for (i = 0; i < edges.length; i += 6) {
       mx = edges[i + 4];
       my = edges[i + 5];
@@ -211,24 +224,24 @@
       dy = my - pointerY;
       d2 = dx * dx + dy * dy;
       if (d2 > CURSOR_RADIUS_SQ) continue;
-      alpha = 0.82 * Math.exp(-d2 / CURSOR_DENOM);
+      alpha = 0.9 * Math.exp(-d2 / CURSOR_DENOM);
       if (alpha < 0.04) continue;
       x0 = edges[i];
       y0 = edges[i + 1];
       x1 = edges[i + 2];
       y1 = edges[i + 3];
-      ctx.strokeStyle = "rgba(255, 68, 60, " + (alpha * 0.42) + ")";
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.moveTo(x0, y0);
-      ctx.lineTo(x1, y1);
-      ctx.stroke();
-      ctx.strokeStyle = "rgba(239, 32, 32, " + alpha + ")";
-      ctx.lineWidth = 1.7;
-      ctx.beginPath();
-      ctx.moveTo(x0, y0);
-      ctx.lineTo(x1, y1);
-      ctx.stroke();
+      cursorCtx.strokeStyle = "rgba(255, 72, 64, " + (alpha * 0.55) + ")";
+      cursorCtx.lineWidth = 7;
+      cursorCtx.beginPath();
+      cursorCtx.moveTo(x0, y0);
+      cursorCtx.lineTo(x1, y1);
+      cursorCtx.stroke();
+      cursorCtx.strokeStyle = "rgba(255, 48, 40, " + alpha + ")";
+      cursorCtx.lineWidth = 2;
+      cursorCtx.beginPath();
+      cursorCtx.moveTo(x0, y0);
+      cursorCtx.lineTo(x1, y1);
+      cursorCtx.stroke();
     }
   }
 
