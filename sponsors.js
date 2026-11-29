@@ -42,7 +42,7 @@ window.AFFILIATES = [
   { name: "Shield Arms", code: "KYLE", url: "https://shieldarms.com/",
     blurb: "Save 10% on high-capacity flush-fit Glock mags, folding AR-15 lowers, and Montana-built rifles and pistol-caliber carbines.",
     logo: "assets/sponsors/shield-arms.png", tile: "light" },
-  { name: "Replicator USA", code: "KYLE", url: "https://www.replicatorusa.com/",
+  { name: "Replicator USA | Advanced Suppressors", code: "KYLE", url: "https://www.replicatorusa.com/?promo=kyle",
     blurb: "Save 10%. I'm running the Ventus K on my favorite Geissele AR-15 and the ACER on a premium .22 LR rifle.",
     logo: "assets/sponsors/replicator-usa.svg", wide: true },
   { name: "MattHat Jerky", code: "", url: "https://matthatjerky.com/Kyle",
