@@ -3,10 +3,12 @@
   --text:#f2f4f7; --muted:#a3acba; --red:#ef2020; --red-d:#c81818; --gold:#e0b04a;
   --radius:16px; --wrap:1080px;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --slate:rgb(28, 34, 46);
+  --hex-band:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='62.354' height='108' viewBox='0 0 62.354 108'><g fill='none' stroke='%23ef2020' stroke-width='1' stroke-opacity='0.08'><path d='M61.31 18.60V53.40L31.18 70.80 1.04 53.40V18.60L31.18 1.20Z'/><path d='M30.14 72.60V107.40L0 124.80l-30.14-17.40V72.60L0 55.20Z'/><path d='M92.49 72.60V107.40L62.35 124.80 32.22 107.40V72.60L62.35 55.20Z'/></g></svg>");
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+body{margin:0;background-color:var(--bg);background-image:var(--hex-band);background-size:62.35px 108px;color:var(--text);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
@@ -16,7 +18,11 @@ img{max-width:100%;display:block}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 /* Hero */
-.hero{background:radial-gradient(1200px 400px at 20% -10%,rgba(239,32,32,.35),transparent 60%),linear-gradient(180deg,#171a20,var(--bg));border-bottom:1px solid var(--line);padding:40px 0 0}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--slate);border-bottom:1px solid var(--line);padding:40px 0 0}
+.hero-hex{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero-hex canvas{display:block;width:100%;height:100%}
+.hero-hex-veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(1200px 400px at 20% -10%,rgba(239,32,32,.22),transparent 60%),radial-gradient(ellipse at 50% 40%,transparent 28%,rgba(28,34,46,.28) 72%,rgba(28,34,46,.88) 100%),linear-gradient(180deg,transparent 58%,var(--bg) 100%)}
+.hero-inner,.hero>.quicknav{position:relative;z-index:1}
 .hero-inner{display:flex;gap:32px;align-items:center}
 .hero-text{min-width:0}
 .avatar{width:160px;height:160px;border-radius:50%;object-fit:cover;border:3px solid var(--red);box-shadow:0 0 0 6px rgba(239,32,32,.14),0 12px 30px rgba(0,0,0,.5);flex:none;background:#16181d}
@@ -193,3 +199,11 @@ textarea{resize:vertical;min-height:120px}
 .tb-art{box-shadow:0 0 0 1px rgba(34,211,238,.6),0 0 24px rgba(34,211,238,.4)}
 .tackleberry .tb-kicker{color:#22d3ee}
 .tackleberry h2{text-shadow:0 0 12px rgba(34,211,238,.55)}
+
+/* Faint page-band hex: larger tiles on small screens so the pattern stays light. */
+@media (max-width:700px){
+  body{background-size:86px 149px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-hex canvas{opacity:.9}
+}
