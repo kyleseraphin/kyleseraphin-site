@@ -103,18 +103,13 @@
     }).catch(function(){});
 })();
 
-/* Combined follower count from followers.js */
+/* Combined follower count from followers.js: "More than XXX,XXX followers across all platforms" */
 (function(){
   var F=window.FOLLOWERS; if(!F||!F.platforms) return;
   var total=F.platforms.reduce(function(a,p){return a+(+p.count||0);},0);
-  var fmt=function(k){return k>=1000?(Math.round(k/100)/10)+'M':(Math.round(k*10)/10)+'K';};
-  var n=document.getElementById('reach-num'); if(n) n.textContent=fmt(total);
-  var ul=document.getElementById('reach-list'); if(!ul) return;
-  ul.innerHTML='';
-  F.platforms.forEach(function(p){
-    var li=document.createElement('li'); li.textContent=p.name;
-    var b=document.createElement('b'); b.textContent=fmt(+p.count); li.appendChild(b); ul.appendChild(li);
-  });
+  var floored=Math.floor(total/1000)*1000;
+  var n=document.getElementById('reach-num');
+  if(n) n.textContent=floored.toLocaleString('en-US');
 })();
 
 /* Apple Podcasts chart rank badge (chart-rank.json is refreshed by the GitHub Action) */
