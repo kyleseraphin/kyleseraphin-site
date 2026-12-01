@@ -1,12 +1,15 @@
 /* Follower counts shown at the top of the site.
-   Edit the numbers below (in thousands) whenever you want to refresh them; the total adds itself up. */
+   Edit the exact counts below whenever you want to refresh them.
+   The total adds itself up and is shown as "More than X followers across all platforms",
+   rounded down to the nearest thousand. */
 window.FOLLOWERS = {
-  updated: "Nov 2026",
+  updated: "Dec 2026",
   platforms: [
-    { name: "X",            count: 246.5 },
-    { name: "Truth Social", count: 90.8 },
-    { name: "Rumble",       count: 32.1 },
-    { name: "YouTube",      count: 21.3 },
-    { name: "Instagram",    count: 12.2 }
+    { name: "X",                   count: 247062 },
+    { name: "Truth Social",        count: 90844 },
+    { name: "Rumble",              count: 32200 },
+    { name: "YouTube",             count: 21386 },
+    { name: "Instagram",           count: 12261 },
+    { name: "Tackleberry YouTube", count: 628 }
   ]
 };

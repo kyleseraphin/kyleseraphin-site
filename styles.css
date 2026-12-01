@@ -153,13 +153,9 @@ textarea{resize:vertical;min-height:120px}
 
 /* Combined follower count */
 .reach{margin-top:14px}
-.reach-total{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
-#reach-num{font-size:34px;font-weight:900;line-height:1;color:var(--text);letter-spacing:-.01em}
-.reach-label{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.reach-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.reach-list li{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted)}
-.reach-list li b{color:var(--text);font-weight:800;margin-left:4px}
-@media (max-width:720px){.reach{text-align:center}.chart-badge{margin-left:auto;margin-right:auto}.reach-total,.reach-list{justify-content:center}}
+.reach-total{margin:0;font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.02em}
+#reach-num{font-size:26px;font-weight:900;line-height:1;color:var(--text);letter-spacing:-.01em}
+@media (max-width:720px){.reach{text-align:center}.chart-badge{margin-left:auto;margin-right:auto}}
 
 /* About + topics (SEO) */
 .about h2{margin:0 0 10px}
