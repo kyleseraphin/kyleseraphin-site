@@ -103,11 +103,11 @@
     }).catch(function(){});
 })();
 
-/* Combined follower count from followers.js: "More than XXX,XXX followers across all platforms" */
+/* Combined follower count from followers.js: "Over XXX,XXX followers across platforms" */
 (function(){
   var F=window.FOLLOWERS; if(!F||!F.platforms) return;
   var total=F.platforms.reduce(function(a,p){return a+(+p.count||0);},0);
-  var floored=Math.floor(total/1000)*1000;
+  var floored=Math.floor(total/100000)*100000;
   var n=document.getElementById('reach-num');
   if(n) n.textContent=floored.toLocaleString('en-US');
 })();
