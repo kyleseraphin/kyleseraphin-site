@@ -32,14 +32,24 @@
     }
     var a = el('a', 'btn btn-primary', s.cta || 'Shop now'); a.href = s.url || '#'; a.target = '_blank'; a.rel = 'noopener sponsored';
     a.setAttribute('aria-label', (s.cta || 'Shop now') + ': ' + s.name);
+    tagOutbound(a, s);
     bottom.appendChild(a); c.appendChild(bottom);
     return c;
+  }
+  // Cards are built after parse. GoatCounter binds data-goatcounter-click once,
+  // whenever its async script runs, so bind again if it already loaded.
+  function tagOutbound(a, s) {
+    if (!s.event || !s.url) return;
+    a.setAttribute('data-goatcounter-click', s.event);
+    a.setAttribute('data-goatcounter-title', s.eventTitle || s.name);
+    a.setAttribute('data-goatcounter-no-session', '1');
   }
   [['sponsor-grid', window.SPONSORS], ['affiliate-grid', window.AFFILIATES]].forEach(function (g) {
     var grid = document.getElementById(g[0]); if (!grid) return;
     (g[1] || []).forEach(function (s) { grid.appendChild(card(s)); });
     if (!(g[1] || []).length && grid.parentNode) grid.parentNode.hidden = true;
   });
+  if (window.goatcounter && window.goatcounter.bind_events) window.goatcounter.bind_events();
   var upd = document.getElementById('sponsors-updated');
   if (upd && window.SPONSORS_UPDATED) upd.textContent = 'Updated ' + window.SPONSORS_UPDATED;
 
