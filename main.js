@@ -30,7 +30,10 @@
     } else {
       bottom.appendChild(el('span', 'link-note', 'Use this link'));
     }
-    var a = el('a', 'btn btn-primary', s.cta || 'Shop now'); a.href = s.url || '#'; a.target = '_blank'; a.rel = 'noopener sponsored';
+    // One anchor per card. CSS stretches it over the tile. The promo-code
+    // button stays a sibling so it is not nested inside the link.
+    var a = el('a', 'btn btn-primary sponsor-link'); a.href = s.url || '#'; a.target = '_blank'; a.rel = 'noopener sponsored';
+    a.appendChild(el('span', 'btn-label', s.cta || 'Shop now'));
     a.setAttribute('aria-label', (s.cta || 'Shop now') + ': ' + s.name);
     tagOutbound(a, s);
     bottom.appendChild(a); c.appendChild(bottom);
