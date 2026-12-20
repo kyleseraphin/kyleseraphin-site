@@ -124,6 +124,7 @@ textarea{resize:vertical;min-height:120px}
 /* Footer */
 .footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px;text-align:center}
 .footer p{margin:4px 0}.footer .fine{font-size:12px}
+.footer .mail-address{font-style:normal;margin:0 0 16px;line-height:1.5}.footer .mail-address p{margin:0}.footer .mail-label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
 
 /* Responsive */
 @media (max-width:860px){
