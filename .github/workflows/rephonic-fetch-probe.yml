@@ -1,0 +1,56 @@
+name: Probe Rephonic fetch from GitHub Actions
+on:
+  push:
+    branches:
+      - cursor/rephonic-fetch-probe-7d5c
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch Rephonic page the same way the refresh job would
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error
+          urls = [
+              "https://rephonic.com/podcasts/the-kyle-seraphin-show",
+              "https://rephonic.com/podcasts/the-kyle-seraphin-show#charts",
+              "https://api.rephonic.com/api/podcasts/the-kyle-seraphin-show/rankings/",
+          ]
+          headers_list = [
+              ("default-python", {}),
+              ("site-ua", {"User-Agent": "KyleSeraphinSite/1.0"}),
+              ("browser-ua", {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"}),
+          ]
+          for url in urls:
+              print("=" * 72)
+              print("URL", url)
+              for label, headers in headers_list:
+                  req = urllib.request.Request(url, headers=headers)
+                  try:
+                      with urllib.request.urlopen(req, timeout=30) as resp:
+                          body = resp.read()
+                          text = body.decode("utf-8", "replace")
+                          print(f"  {label}: HTTP {resp.status} bytes={len(body)} ctype={resp.headers.get('content-type')}")
+                          print("   markers:", {k: (k in text) for k in ["Chart Rankings", "News Commentary", "Just a moment", "Verify you are human", "Apple Podcasts"]})
+                  except urllib.error.HTTPError as e:
+                      body = e.read().decode("utf-8", "replace")
+                      print(f"  {label}: HTTP {e.code} cf-mitigated={e.headers.get('cf-mitigated')} server={e.headers.get('server')} bytes={len(body)}")
+                      print("   title-ish:", "Just a moment" in body, "Not authenticated" in body, body[:120].replace("\n"," "))
+                  except Exception as e:
+                      print(f"  {label}: ERROR {type(e).__name__}: {e}")
+          PY
+      - name: curl probe
+        run: |
+          set +e
+          echo "=== curl default ==="
+          curl -sS -D - -o /tmp/rephonic.html --max-time 30 "https://rephonic.com/podcasts/the-kyle-seraphin-show" | head -n 20
+          echo "=== body markers ==="
+          python3 - <<'PY'
+          from pathlib import Path
+          t = Path("/tmp/rephonic.html").read_text(errors="replace")
+          print("bytes", len(t))
+          for k in ["Just a moment", "Chart Rankings", "News Commentary", "challenge-platform"]:
+              print(k, k in t)
+          PY
