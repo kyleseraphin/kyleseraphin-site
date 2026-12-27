@@ -64,7 +64,9 @@ h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em;text-transform:
 .social.yt svg{fill:#ff0033}.social.rumble svg{fill:#85c742}.social.ig svg{fill:#e1306c}.social.fb svg{fill:#1877f2}
 
 /* Media */
-.media-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:start}
+.media-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.media-grid .card{display:flex;flex-direction:column}
+.media-grid .video{width:100%}
 .media-grid .section{margin:0}
 .spotify{display:block;width:100%;border:0;border-radius:12px;background:#121212}
 .video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
