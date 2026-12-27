@@ -178,22 +178,26 @@ textarea{resize:vertical;min-height:120px}
 .topics li{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(239,32,32,.12);border:1px solid rgba(239,32,32,.35);color:var(--text)}
 
 /* Apple Podcasts chart badge */
-.chart-badge{display:flex;align-items:center;gap:10px;width:var(--logo-w);max-width:100%;margin:0 0 12px;padding:10px 12px;border-radius:18px;background:rgba(160,80,255,.2);border:1.5px solid rgba(196,132,255,.7);color:var(--text);font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 0 0 1px rgba(160,80,255,.18),0 8px 24px rgba(120,40,200,.22);box-sizing:border-box}
+.chart-badge{display:flex;align-items:center;gap:12px;width:var(--logo-w);max-width:100%;margin:0 0 12px;padding:10px 14px 10px 12px;border-radius:18px;background:rgba(160,80,255,.2);border:1.5px solid rgba(196,132,255,.7);color:var(--text);font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 0 0 1px rgba(160,80,255,.18),0 8px 24px rgba(120,40,200,.22);box-sizing:border-box}
 .chart-badge[hidden]{display:none!important}
 .chart-badge:hover{border-color:rgba(220,170,255,.95);background:rgba(160,80,255,.28)}
-.chart-badge svg{width:30px;height:30px;flex:none}
-.chart-badge .chart-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;line-height:1.15}
-.chart-badge .chart-kicker{display:flex;align-items:baseline;gap:6px;font-size:14px;font-weight:700;color:var(--text)}
-.chart-badge .rank{font-size:32px;font-weight:900;letter-spacing:-.03em;line-height:.95;color:#fff}
-.chart-badge .chart-cat{font-size:14px;font-weight:700;color:var(--text);opacity:.92}
+.chart-badge svg{width:52px;height:52px;flex:none}
+.chart-badge .chart-copy{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:2px;flex:1;min-width:0;line-height:1.12}
+.chart-badge .chart-kicker{display:flex;align-items:baseline;gap:7px;color:var(--text)}
+.chart-badge .chart-ranked{font-size:16px;font-weight:700}
+.chart-badge .rank{font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:.92;color:#fff}
+.chart-badge .chart-in{font-size:13px;font-weight:600;opacity:.88}
+.chart-badge .chart-cat{font-size:18px;font-weight:800;color:var(--text);letter-spacing:-.01em}
 .chart-badge .chart-meta{color:var(--muted);font-size:11px;font-weight:600;opacity:.72}
 .chart-badge .checked{font-style:normal;font-weight:600}
 .chart-badge span{white-space:nowrap}
 @media (max-width:560px){
-  .chart-badge{padding:9px 11px;gap:9px}
+  .chart-badge{padding:9px 12px 9px 11px;gap:10px}
   .chart-badge svg{width:28px;height:28px}
-  .chart-badge .rank{font-size:30px}
-  .chart-badge .chart-cat{font-size:13px}
+  .chart-badge .chart-ranked{font-size:17px;font-weight:800}
+  .chart-badge .rank{font-size:32px}
+  .chart-badge .chart-in{font-size:14px}
+  .chart-badge .chart-cat{font-size:17px;font-weight:800}
   .chart-badge .chart-meta{font-size:11px}
 }
 /* The Tackleberry Project */
