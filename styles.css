@@ -177,6 +177,7 @@ textarea{resize:vertical;min-height:120px}
 
 /* Apple Podcasts chart badge */
 .chart-badge{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(160,80,255,.12);border:1px solid rgba(180,110,255,.4);color:var(--text);font-size:13px;font-weight:700;text-decoration:none}
+.chart-badge[hidden]{display:none}
 .chart-badge:hover{border-color:rgba(200,140,255,.8)}
 .chart-badge svg{width:18px;height:18px;flex:none}
 .chart-badge .rank{font-size:16px;font-weight:900}
