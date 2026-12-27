@@ -125,7 +125,7 @@
   if(n) n.textContent=floored.toLocaleString('en-US');
 })();
 
-/* Apple Podcasts chart rank badge (chart-rank.json is refreshed by the GitHub Action) */
+/* Apple Podcasts chart rank badge (chart-rank.json is refreshed from Reason.fm by the GitHub Action) */
 (function(){
   var a=document.getElementById('chart-badge'); if(!a) return;
   fetch('chart-rank.json?t='+Math.floor(Date.now()/600000),{cache:'no-store'})
