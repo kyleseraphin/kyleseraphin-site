@@ -180,7 +180,7 @@ textarea{resize:vertical;min-height:120px}
 .topics li{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(239,32,32,.12);border:1px solid rgba(239,32,32,.35);color:var(--text)}
 
 /* Apple Podcasts chart badge */
-.chart-badge{display:flex;align-items:center;gap:10px;width:var(--logo-w);max-width:100%;margin:0 0 12px;padding:8px 8px 8px 10px;border-radius:18px;background:rgba(160,80,255,.2);border:1.5px solid rgba(196,132,255,.7);color:var(--text);font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 0 0 1px rgba(160,80,255,.18),0 8px 24px rgba(120,40,200,.22);box-sizing:border-box}
+.chart-badge{display:flex;align-items:center;gap:10px;width:var(--logo-w);max-width:100%;margin:0 0 12px;padding:8px 10px;border-radius:18px;background:rgba(160,80,255,.2);border:1.5px solid rgba(196,132,255,.7);color:var(--text);font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 0 0 1px rgba(160,80,255,.18),0 8px 24px rgba(120,40,200,.22);box-sizing:border-box}
 .chart-badge[hidden]{display:none!important}
 .chart-badge:hover{border-color:rgba(220,170,255,.95);background:rgba(160,80,255,.28)}
 .chart-badge svg{width:34px;height:34px;flex:none}
@@ -189,17 +189,17 @@ textarea{resize:vertical;min-height:120px}
 .chart-badge .chart-cat{font-size:16px;font-weight:800;color:#fff;letter-spacing:-.01em}
 .chart-badge .chart-meta{color:var(--muted);font-size:10.5px;font-weight:600;opacity:.72}
 .chart-badge .checked{font-style:normal;font-weight:600}
-.chart-badge .chart-rankbox{position:relative;display:flex;align-items:center;justify-content:center;align-self:stretch;flex:none;width:70px;margin:-8px -8px -8px 0;padding:8px 6px 8px 10px;border-radius:0 16px 16px 0}
+.chart-badge .chart-rankbox{position:relative;display:flex;align-items:center;justify-content:center;align-self:stretch;flex:none;width:70px;margin:-8px -3px -8px 0;padding:8px 0;border-radius:0 16px 16px 0}
 .chart-badge .chart-rankbox::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1.5px;background:rgba(196,132,255,.75);border-radius:2px}
 .chart-badge .rank{font-size:38px;font-weight:900;letter-spacing:-.04em;line-height:1;color:#fff}
 .chart-badge span{white-space:nowrap}
 @media (max-width:560px){
-  .chart-badge{padding:7px 6px 7px 8px;gap:7px}
+  .chart-badge{padding:7px 8px;gap:7px}
   .chart-badge svg{width:30px;height:30px}
   .chart-badge .chart-kicker{font-size:12px}
   .chart-badge .chart-cat{font-size:15px}
   .chart-badge .chart-meta{font-size:10px;letter-spacing:-.015em}
-  .chart-badge .chart-rankbox{width:56px;margin:-7px -6px -7px 0;padding:7px 4px 7px 8px}
+  .chart-badge .chart-rankbox{width:56px;margin:-7px -4.5px -7px 0;padding:7px 0}
   .chart-badge .chart-rankbox::before{top:8px;bottom:8px}
   .chart-badge .rank{font-size:28px}
 }
