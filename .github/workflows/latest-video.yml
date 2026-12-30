@@ -1,4 +1,4 @@
-name: Update latest daily episode and chart rank
+name: Update latest daily episode
 on:
   schedule:
     - cron: "*/20 * * * *"   # every 20 minutes
@@ -50,14 +50,12 @@ jobs:
           else:
               print("no change:", data)
           PY
-      - name: Apple Podcasts chart rank from Reason.fm (US)
-        run: python3 scripts/update-chart-rank.py
       - name: Commit if changed
         run: |
-          if [[ -n "$(git status --porcelain latest-video.json chart-rank.json tackleberry-video.json)" ]]; then
+          if [[ -n "$(git status --porcelain latest-video.json tackleberry-video.json)" ]]; then
             git config user.name "site-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add latest-video.json chart-rank.json tackleberry-video.json
-            git commit -m "Update latest episodes / chart rank"
+            git add latest-video.json tackleberry-video.json
+            git commit -m "Update latest episodes"
             git push
           fi

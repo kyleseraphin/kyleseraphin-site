@@ -1,0 +1,27 @@
+name: Update chart rank
+on:
+  schedule:
+    # Twice daily, shortly after Reason.fm's evening chart rollover
+    # and again 12 hours later:
+    # 7:30 AM Central (13:30 UTC) and 7:30 PM Central (01:30 UTC).
+    # GitHub cron is UTC; during CDT these land at 8:30 AM / 8:30 PM Central.
+    - cron: "30 1,13 * * *"
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apple Podcasts chart rank from Reason.fm (US)
+        run: python3 scripts/update-chart-rank.py
+      - name: Commit if changed
+        run: |
+          if [[ -n "$(git status --porcelain chart-rank.json)" ]]; then
+            git config user.name "site-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add chart-rank.json
+            git commit -m "Update chart rank"
+            git push
+          fi
