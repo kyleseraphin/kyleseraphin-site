@@ -72,6 +72,29 @@ h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em;text-transform:
 .video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
+/* J6 timeline banner */
+.j6-banner{display:block;width:100%;margin:20px 0 0;overflow:hidden;border-radius:0;color:#fff;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.38);background:#0b0d12}
+.j6-banner:hover{filter:brightness(1.06)}
+.j6-banner-art{display:block;line-height:0}
+.j6-banner-art img{display:block;width:100%;height:auto}
+.j6-banner-mobile{display:none}
+@media (max-width:700px){
+  .j6-banner-art{display:none}
+  .j6-banner-mobile{position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;min-height:156px;padding:18px 92px 16px;overflow:hidden;border-top:4px solid #d21e24;border-bottom:4px solid #d21e24;background:#0b0d12}
+  .j6-banner-mobile::before,.j6-banner-mobile::after{content:"";position:absolute;top:0;bottom:0;width:26%;z-index:0;background:linear-gradient(180deg,#e0242a 0%,#b4141c 100%)}
+  .j6-banner-mobile::before{left:0;clip-path:polygon(0 0,100% 0,78% 100%,0 100%)}
+  .j6-banner-mobile::after{right:0;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+  .j6-banner-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:100%;padding:0 4px;text-align:center}
+  .j6-banner-text{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:17px;letter-spacing:.02em;text-transform:uppercase;line-height:1.05;color:#fff}
+  .j6-banner-sub{font-family:Montserrat,Barlow,Arial,sans-serif;font-weight:800;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#f0c84a;line-height:1.35}
+  .j6-fig{position:absolute;bottom:0;z-index:1;display:flex;align-items:flex-end;pointer-events:none}
+  .j6-fig img{display:block;height:100%;width:auto;max-width:none;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+  .j6-fig-kyle{left:0;height:72%}
+  .j6-fig-kyle img{object-position:left bottom}
+  .j6-fig-baker{right:0;height:80%}
+  .j6-fig-baker img{object-position:right bottom}
+}
+
 /* Sponsors */
 .updated{margin:6px 0 0;font-size:12px;color:var(--muted);letter-spacing:.04em}
 .sponsor-group{margin-top:22px}
