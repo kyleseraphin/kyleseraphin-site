@@ -2,16 +2,24 @@
   // ---- Sponsor & affiliate cards ----
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function card(s) {
-    var c = el('article', 'sponsor');
+    var c = el('article', 'sponsor' + (s.hero ? ' has-hero' : ' logo-stage'));
+    var media = el('div', 'sponsor-media');
+    if (s.hero) {
+      var hero = el('img', 'sponsor-hero' + (s.heroFit === 'contain' ? ' contain' : ''));
+      hero.src = s.hero; hero.alt = ''; hero.loading = 'lazy'; hero.decoding = 'async';
+      if (s.heroPos) hero.style.objectPosition = s.heroPos;
+      media.appendChild(hero);
+    }
     var tile = el('div', 'sponsor-tile' + (s.tile === 'light' ? ' light' : ''));
     if (s.logo) {
-      var img = el('img', 'sponsor-logo' + (s.wide ? ' wide' : '')); img.src = s.logo; img.alt = s.name + ' logo'; img.loading = 'lazy'; img.decoding = 'async';
+      var img = el('img', 'sponsor-logo' + (s.wide ? ' wide' : '') + (s.tall ? ' tall' : '')); img.src = s.logo; img.alt = s.name + ' logo'; img.loading = 'lazy'; img.decoding = 'async';
       tile.appendChild(img);
     } else {
       var mono = el('span', 'monogram', s.monogram || s.name.slice(0, 2).toUpperCase()); mono.setAttribute('aria-hidden', 'true');
       tile.appendChild(mono);
     }
-    c.appendChild(tile);
+    media.appendChild(tile);
+    c.appendChild(media);
     var body = el('div', 'sponsor-body');
     body.appendChild(el('h4', 'sponsor-name', s.name));
     body.appendChild(el('p', 'sponsor-blurb', s.blurb));
@@ -22,9 +30,17 @@
       code.setAttribute('aria-label', 'Copy promo code ' + s.code);
       code.innerHTML = '<span class="code-label">Code</span> <strong></strong> <span class="copy">Copy</span>';
       code.querySelector('strong').textContent = s.code;
-      code.addEventListener('click', function () {
-        var done = function () { code.querySelector('.copy').textContent = 'Copied!'; setTimeout(function () { code.querySelector('.copy').textContent = 'Copy'; }, 1600); };
-        if (navigator.clipboard) navigator.clipboard.writeText(s.code).then(done, done); else done();
+      code.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var copyEl = code.querySelector('.copy');
+        var done = function () { copyEl.textContent = 'Copied!'; code.classList.add('copied'); setTimeout(function () { copyEl.textContent = 'Copy'; code.classList.remove('copied'); }, 1600); };
+        var fallback = function () {
+          var ta = document.createElement('textarea'); ta.value = s.code; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (err) {}
+          document.body.removeChild(ta); done();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s.code).then(done, fallback); else fallback();
       });
       bottom.appendChild(code);
     } else {
